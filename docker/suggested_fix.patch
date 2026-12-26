@@ -1,0 +1,49 @@
+diff --git a/configs/revolute_box_validation.json b/configs/revolute_box_validation.json
+index a3f5cf5..9c8068a 100644
+--- a/configs/revolute_box_validation.json
++++ b/configs/revolute_box_validation.json
+@@ -1,23 +1,24 @@
+ {
+   "simulation": {
+-    "steps": 50,
+-    "dt": 0.01,
++    "steps": 491,
++    "dt": 0.001,
+     "joint_type": "revolute",
+     "friction_normal_force": 50.0,
+     "friction_effective_radius": 0.01,
++    "friction_velocity_scale": 0.005,
+     "torque_y_segments": [
+-      {"until_step": 15, "value": 0.4},
+-      {"until_step": 35, "value": -0.4},
+-      {"until_step": 49, "value": 0.4}
++      {"until_step": 150, "value": 0.4},
++      {"until_step": 350, "value": -0.4},
++      {"until_step": 490, "value": 0.4}
+     ],
+     "initial_joint_q": [0.0],
+     "initial_joint_qd": [0.0]
+   },
+   "heldout": {
+     "torque_y_segments": [
+-      {"until_step": 12, "value": -0.25},
+-      {"until_step": 31, "value": 0.35},
+-      {"until_step": 49, "value": -0.15}
++      {"until_step": 120, "value": -0.25},
++      {"until_step": 310, "value": 0.35},
++      {"until_step": 490, "value": -0.15}
+     ],
+     "initial_joint_q": [0.1],
+     "initial_joint_qd": [-0.1]
+diff --git a/examples/validate_revolute_box.py b/examples/validate_revolute_box.py
+index 57735c1..2f942c1 100644
+--- a/examples/validate_revolute_box.py
++++ b/examples/validate_revolute_box.py
+@@ -115,6 +115,7 @@ def main() -> None:
+             joint_type=sim["joint_type"],
+             friction_normal_force=float(sim["friction_normal_force"]),
+             friction_effective_radius=float(sim["friction_effective_radius"]),
++            friction_velocity_scale=float(sim.get("friction_velocity_scale", 1.0e-3)),
+             device="cpu",
+         )
+ 
